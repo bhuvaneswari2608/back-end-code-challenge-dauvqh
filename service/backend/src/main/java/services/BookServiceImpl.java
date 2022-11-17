@@ -8,7 +8,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.MultiValueMap;
 import repository.BookRepository;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class BookServiceImpl implements BookService {
@@ -85,23 +86,27 @@ public class BookServiceImpl implements BookService {
         }
 
         if(minPage != null || maxPage != null) {
-            filterCondition.add(BuildConditionForPageAndYear(minPage, maxPage, "pages"));
+            filterCondition.add(buildConditionForPageAndYear(minPage, maxPage, "pages"));
         }
 
         if(minYear!=null || maxYear!= null) {
-            filterCondition.add(BuildConditionForPageAndYear(minYear, maxYear, "year_published"));
+            filterCondition.add(buildConditionForPageAndYear(minYear, maxYear, "year_published"));
         }
 
+        return  buildWhereCondition(filterCondition, limitCondition);
 
-         String whereCondition = buildFilterCondition(filterCondition);
+    }
 
-         if(! filterCondition.isEmpty()) {
-             whereCondition = "where" + whereCondition + " ORDER BY rating desc ";
-             return  whereCondition + limitCondition;
-         }
+
+    private String buildWhereCondition(ArrayList filterCondition, String limitCondition) {
+        String condition = buildFilterCondition(filterCondition);
+
+        if(! filterCondition.isEmpty()) {
+            condition = "where" + condition + " ORDER BY rating desc ";
+            return  condition + limitCondition;
+        }
 
         return "ORDER BY rating desc " + limitCondition;
-
     }
 
 
@@ -146,7 +151,7 @@ public class BookServiceImpl implements BookService {
 
 
 
-    private String BuildConditionForPageAndYear(Integer min, Integer max, String input) {
+    private String buildConditionForPageAndYear(Integer min, Integer max, String input) {
         if(min!= null && max!= null) {
             return input + " BETWEEN " + min + " AND " + max;
         } else if(min != null){

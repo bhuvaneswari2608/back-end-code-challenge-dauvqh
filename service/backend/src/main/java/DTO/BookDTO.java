@@ -1,13 +1,19 @@
 package DTO;
 
 import domain.Book;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.EqualsAndHashCode;
+import lombok.Builder;
+import lombok.RequiredArgsConstructor;
+import lombok.AllArgsConstructor;
 
 @Getter
 @Setter
 @Builder
+@EqualsAndHashCode
+@RequiredArgsConstructor
+@AllArgsConstructor
 public class BookDTO {
     private Long id;
     private String title;

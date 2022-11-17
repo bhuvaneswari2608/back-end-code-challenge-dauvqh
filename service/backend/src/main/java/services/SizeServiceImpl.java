@@ -4,7 +4,7 @@ import domain.Size;
 import mapper.SizeRowMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import repository.SizeRepository;
+import repository.SizeRepositoryImpl;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ public class SizeServiceImpl implements SizeService {
 
     private static final String QUERY = "select * from size";
     @Autowired
-    private SizeRepository sizeRepository;
+    private SizeRepositoryImpl sizeRepository;
 
     @Override
     public List<Size> getAllSize() {

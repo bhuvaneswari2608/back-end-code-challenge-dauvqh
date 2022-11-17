@@ -100,5 +100,13 @@ Be patient, the first time it might take up to 1 or 2 minutes for parcel to buil
 You should see the front-end app appear, with all components displaying error messages because the back-end service does not exist yet.
 
 # Deploying and running back-end microservice
+The backend service is written in java , spring boot framework and  all necessary  dependencies to start the backend app
+are added to the pom.xml 
+the backend service runs at the port 5001(as per the given instruction)
 
-WRITE YOUR DOCUMENTATION HERE
+# To start Backend
+Run the Main() in com.books package
+
+# Tests Covered
+The bookController and BookService are unit tested.
+

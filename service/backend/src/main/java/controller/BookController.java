@@ -1,7 +1,6 @@
 package controller;
 
 import DTO.BookDTO;
-import domain.Book;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.LinkedMultiValueMap;
@@ -18,7 +17,6 @@ public class BookController {
 
     @Autowired
     private BookService bookService;
-
 
     @GetMapping()
     public ResponseEntity<List<BookDTO>> getBooks(@RequestParam LinkedMultiValueMap<String, String> multiValueMap) {
