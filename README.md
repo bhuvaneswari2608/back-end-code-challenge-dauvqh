@@ -108,5 +108,8 @@ the backend service runs at the port 5001(as per the given instruction)
 Run the Main() in com.books package
 
 # Tests Covered
-The bookController and BookService are unit tested.
+Controller service layers are tested for books
+Integration is only covered for /api/v1/books
+For Integration test H2 database is used
+
 
