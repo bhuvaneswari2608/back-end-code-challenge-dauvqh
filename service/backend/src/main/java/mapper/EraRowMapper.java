@@ -10,8 +10,8 @@ public class EraRowMapper implements RowMapper {
     @Override
     public Object mapRow(ResultSet rs, int rowNum) throws SQLException {
         return Era.builder()
-                .maxYear(rs.getInt("max_year"))
-                .minYear(rs.getInt("min_year"))
+                .maxYear((Integer) rs.getObject("max_year"))
+                .minYear((Integer) rs.getObject("min_year"))
                 .id(rs.getLong("id"))
                 .title(rs.getString("title"))
                 .build();

@@ -10,10 +10,11 @@ public class SizeRowMapper implements RowMapper {
     @Override
     public Object mapRow(ResultSet rs, int rowNum) throws SQLException {
         return Size.builder()
-                .maxPages(rs.getInt("max_pages"))
-                .minPages(rs.getInt("min_pages"))
+                .maxPages((Integer) rs.getObject("max_pages"))
+                .minPages((Integer) rs.getObject("min_pages"))
                 .id(rs.getLong("id"))
                 .title(rs.getString("title"))
                 .build();
     }
+
 }
